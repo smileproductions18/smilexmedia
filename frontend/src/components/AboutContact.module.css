@@ -1,0 +1,192 @@
+.aboutContactSection {
+    padding: 6rem 5%;
+    background: linear-gradient(to bottom, var(--surface-color) 0%, #000000 100%);
+    border-top: 1px solid var(--border-color);
+}
+
+.container {
+    display: flex;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.aboutCol {
+    flex: 1;
+}
+
+.title {
+    font-size: 2rem;
+    font-family: var(--font-heading);
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+
+.highlight {
+    color: var(--text-main);
+}
+
+.redX {
+    color: var(--primary-red);
+}
+
+.desc {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+.bullets {
+    list-style-type: none;
+    margin-bottom: 3rem;
+    color: #dbdbdb;
+}
+
+.bullets li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.bullets li::before {
+    content: "•";
+    color: var(--primary-red);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.contactInfo {
+    background: rgba(15, 5, 5, 0.6);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.infoItem {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+.icon {
+    color: var(--primary-red);
+}
+
+.formCol {
+    flex: 1;
+    background: rgba(20, 5, 5, 0.4);
+    padding: 3rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.formTitle {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: white;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.inputGroup input,
+.inputGroup select,
+.inputGroup textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: white;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus,
+.inputGroup textarea:focus {
+    outline: none;
+    border-color: var(--primary-red);
+    box-shadow: 0 0 10px rgba(217, 28, 28, 0.2);
+}
+
+.inputGroup select option {
+    background: var(--bg-color);
+    color: white;
+}
+
+.dateInput::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.submitBtn {
+    background: var(--primary-red);
+    color: white;
+    padding: 1.2rem;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.submitBtn:hover:not(:disabled) {
+    background: var(--primary-red-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(217, 28, 28, 0.4);
+}
+
+.submitBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.successMsg {
+    color: #4ade80;
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+.errorMsg {
+    color: #f87171;
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .formCol {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .formCol {
+        padding: 1.5rem;
+    }
+}

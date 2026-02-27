@@ -1,0 +1,75 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    z-index: 100;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.navbar.scrolled {
+    background: var(--surface-color);
+    padding: 1rem 5%;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logoLight {
+    color: var(--text-main);
+}
+
+.logoRed {
+    color: var(--primary-red);
+}
+
+.logoDark {
+    color: var(--text-main);
+}
+
+.navLinks {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.navLinks a {
+    transition: color 0.2s ease;
+}
+
+.navLinks a:hover {
+    color: var(--primary-red);
+}
+
+.contactBtn {
+    background-color: var(--primary-red);
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color 0.2s ease !important;
+}
+
+.contactBtn:hover {
+    background-color: var(--primary-red-hover) !important;
+    color: white !important;
+}
+
+@media (max-width: 768px) {
+    .navLinks {
+        display: none;
+    }
+}

@@ -1,0 +1,47 @@
+:root {
+  --bg-color: #050000;
+  --surface-color: #0f0505;
+  --surface-color-light: #1a0a0a;
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --primary-red: #d91c1c;
+  --primary-red-hover: #ff3333;
+  --border-color: #2a1111;
+  
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Base Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}

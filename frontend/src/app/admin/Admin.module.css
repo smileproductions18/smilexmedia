@@ -1,0 +1,231 @@
+.loginContainer {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+}
+
+.loginForm {
+    background: var(--surface-color);
+    padding: 3rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.loginForm h2 {
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+}
+
+.passwordInput {
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    color: white;
+    border-radius: 6px;
+    font-family: var(--font-body);
+}
+
+.passwordInput:focus {
+    outline: none;
+    border-color: var(--primary-red);
+}
+
+.loginBtn {
+    background: var(--primary-red);
+    color: white;
+    padding: 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.adminDashboard {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+}
+
+.header {
+    padding: 1.5rem 5%;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 0px;
+}
+
+.logoLight {
+    color: var(--text-main);
+}
+
+.logoRed {
+    color: var(--primary-red);
+}
+
+.logoDark {
+    color: var(--text-main);
+}
+
+.adminBadge {
+    background: var(--primary-red);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 1rem;
+    letter-spacing: 1px;
+}
+
+.refreshBtn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.refreshBtn:hover {
+    background: var(--surface-color-light);
+    color: white;
+}
+
+.main {
+    padding: 3rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.pageTitle {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+.tableContainer {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th,
+.table td {
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    background: var(--surface-color-light);
+}
+
+.clientName {
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+.contactCell,
+.eventCell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.contactCell a {
+    color: var(--text-main);
+}
+
+.contactCell a:hover {
+    color: var(--primary-red);
+}
+
+.serviceTag {
+    background: rgba(217, 28, 28, 0.1);
+    color: var(--primary-red);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    display: inline-block;
+    width: fit-content;
+}
+
+.clampedText {
+    max-width: 250px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.actionsCell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.actionBtn {
+    display: inline-block;
+    text-align: center;
+    background: var(--primary-red);
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.actionBtn:hover {
+    background: var(--primary-red-hover);
+}
+
+.invoiceBtn {
+    background: transparent;
+    border: 1px solid var(--primary-red);
+    color: var(--primary-red);
+}
+
+.invoiceBtn:hover {
+    background: var(--primary-red);
+    color: white;
+}
+
+.emptyState {
+    color: var(--text-muted);
+    text-align: center;
+    padding: 4rem 0;
+    font-style: italic;
+}
