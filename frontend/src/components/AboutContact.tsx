@@ -2,31 +2,52 @@
 
 import { useState } from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import Select from 'react-select';
 import styles from './AboutContact.module.css';
+
+const EVENT_OPTIONS = [
+    { value: 'college events', label: 'College Events' },
+    { value: 'college concerts', label: 'College Concerts' },
+    { value: 'weddings', label: 'Weddings' },
+    { value: 'maternity shoots', label: 'Maternity Shoots' },
+    { value: 'tech summits', label: 'Tech Summits' },
+    { value: 'pre-wedding shoots', label: 'Pre-Wedding Shoots' },
+    { value: 'instant reel', label: 'Instant Reel' },
+    { value: 'govt projects', label: 'Govt Projects' },
+    { value: 'artist', label: 'Artist' },
+    { value: 'bands', label: 'Bands' },
+];
 
 export default function AboutContact() {
     const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+    const [selectedEvent, setSelectedEvent] = useState<{ value: string; label: string } | null>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setFormStatus('submitting');
 
+        if (!selectedEvent) {
+            alert('Please select an event type.');
+            return;
+        }
+
+        setFormStatus('submitting');
         const form = e.currentTarget;
-        const data = new FormData(form);
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        data.service = selectedEvent.value;
 
         try {
-            // Local API endpoint
-            const response = await fetch('/api/contact', {
+            // Updated to hit Express Backend Instead of Next.js Route
+            const response = await fetch('http://localhost:5001/api/submissions', {
                 method: 'POST',
-                body: data,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
             });
 
             if (response.ok) {
                 setFormStatus('success');
                 form.reset();
+                setSelectedEvent(null);
             } else {
                 setFormStatus('error');
             }
@@ -80,25 +101,27 @@ export default function AboutContact() {
                             <input type="email" name="email" placeholder="Email Address" required />
                         </div>
                         <div className={styles.inputGroup}>
-                            <input type="tel" name="phone" placeholder="Phone Number" required />
+                            <input type="tel" name="phone" placeholder="Contact Number" required />
                         </div>
                         <div className={styles.inputGroup}>
-                            <select name="service" required className={styles.select}>
-                                <option value="">Select a Service</option>
-                                <option value="wedding">Wedding Cinematics</option>
-                                <option value="concert">College Concert</option>
-                                <option value="maternity">Maternity/Pre-Wedding</option>
-                                <option value="reels">Reels Production</option>
-                                <option value="sound_led">Sound & LED Setup</option>
-                                <option value="government">Government Project</option>
-                                <option value="other">Other</option>
-                            </select>
+                            <Select
+                                options={EVENT_OPTIONS}
+                                value={selectedEvent}
+                                onChange={(option) => setSelectedEvent(option)}
+                                placeholder="Search Event Type..."
+                                isSearchable
+                                classNames={{
+                                    control: () => styles.selectControl,
+                                    menu: () => styles.selectMenu
+                                }}
+                                required
+                            />
                         </div>
                         <div className={styles.inputGroup}>
                             <input type="date" name="date" required className={styles.dateInput} />
                         </div>
                         <div className={styles.inputGroup}>
-                            <textarea name="message" rows={4} placeholder="Tell us about your event..." required></textarea>
+                            <textarea name="message" rows={4} placeholder="Event Description..." required></textarea>
                         </div>
 
                         <button

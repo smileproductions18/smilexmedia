@@ -14,7 +14,6 @@ export default function EditorPage() {
     const { id } = useParams();
     const router = useRouter();
 
-    const [docType, setDocType] = useState<'Quotation' | 'Invoice'>('Quotation');
     const [clientInfo, setClientInfo] = useState({ name: '', email: '', phone: '', eventDate: '' });
     const [lineItems, setLineItems] = useState<LineItem[]>([{ description: '', quantity: 1, rate: 0 }]);
     const [notes, setNotes] = useState('');
@@ -25,8 +24,17 @@ export default function EditorPage() {
     useEffect(() => {
         // Fetch original submission to pre-fill
         const fetchSubmission = async () => {
+            const token = localStorage.getItem('adminToken');
+            if (!token) {
+                router.push('/admin');
+                return;
+            }
+
             try {
-                const response = await fetch('/api/admin/submissions');
+                const response = await fetch('http://localhost:5001/api/admin/submissions', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
                 if (response.ok) {
                     const subs = await response.json();
                     const current = subs.find((s: any) => s.id === id);
@@ -37,17 +45,17 @@ export default function EditorPage() {
                             phone: current.phone,
                             eventDate: current.date
                         });
-                        setLineItems([{ description: `SmilexMedia Services for ${current.service}`, quantity: 1, rate: 0 }]);
+                        setLineItems([{ description: `SmilexMedia Services for ${current.service}`, quantity: 1, rate: Number(current.price) || 0 }]);
                     }
                 }
             } catch (err) {
-                console.error(err);
+                console.error('Failed to fetch submission data', err);
             } finally {
                 setIsLoading(false);
             }
         };
         fetchSubmission();
-    }, [id]);
+    }, [id, router]);
 
     const addLineItem = () => {
         setLineItems([...lineItems, { description: '', quantity: 1, rate: 0 }]);
@@ -69,10 +77,16 @@ export default function EditorPage() {
     const total = subtotal + taxAmount;
 
     const handleGenerate = async (action: 'download' | 'email') => {
+        const token = localStorage.getItem('adminToken');
+        if (!token) {
+            alert('Authentication Error. Please log in again.');
+            return;
+        }
+
         setIsGenerating(true);
         try {
             const payload = {
-                type: docType,
+                type: 'Quotation',
                 client: clientInfo,
                 items: lineItems,
                 notes,
@@ -83,29 +97,35 @@ export default function EditorPage() {
                 action // 'download' or 'email'
             };
 
-            const response = await fetch('/api/admin/pdf', {
+            const response = await fetch('http://localhost:5001/api/admin/quotations', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
                 body: JSON.stringify(payload)
             });
 
-            if (!response.ok) throw new Error('PDF Generation failed');
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.error || 'Quotation Generation failed');
+            }
 
             if (action === 'download') {
                 const blob = await response.blob();
                 const url = window.URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `SmilexMedia_${docType}_${clientInfo.name.replace(/\s+/g, '_')}.pdf`;
+                a.download = `SmilexMedia_Quotation_${clientInfo.name.replace(/\s+/g, '_')}.pdf`;
                 document.body.appendChild(a);
                 a.click();
                 window.URL.revokeObjectURL(url);
                 a.remove();
             } else {
-                alert('Email sent successfully! (Mocked due to no SMTP setup)');
+                alert('Quotation emailed successfully to ' + clientInfo.email + '!');
             }
-        } catch (err) {
-            alert('Failed to generate PDF');
+        } catch (err: any) {
+            alert(`Failed: ${err.message}`);
             console.error(err);
         } finally {
             setIsGenerating(false);
@@ -119,17 +139,7 @@ export default function EditorPage() {
             <header className={styles.header}>
                 <div className={styles.headerLeft}>
                     <button className={styles.backBtn} onClick={() => router.push('/admin')}>&larr; Back</button>
-                    <h2>Document Editor</h2>
-                </div>
-                <div className={styles.typeSelector}>
-                    <button
-                        className={`${styles.typeBtn} ${docType === 'Quotation' ? styles.active : ''}`}
-                        onClick={() => setDocType('Quotation')}
-                    >Quotation</button>
-                    <button
-                        className={`${styles.typeBtn} ${docType === 'Invoice' ? styles.active : ''}`}
-                        onClick={() => setDocType('Invoice')}
-                    >Invoice</button>
+                    <h2>Quotation Editor</h2>
                 </div>
             </header>
 
@@ -254,8 +264,17 @@ export default function EditorPage() {
                         className={styles.downloadBtn}
                         onClick={() => handleGenerate('download')}
                         disabled={isGenerating}
+                        style={{ marginRight: '1rem' }}
                     >
-                        {isGenerating ? 'Generating...' : `Download ${docType} PDF`}
+                        {isGenerating ? 'Generating...' : `Download Quotation PDF`}
+                    </button>
+                    <button
+                        className={styles.downloadBtn}
+                        onClick={() => handleGenerate('email')}
+                        disabled={isGenerating}
+                        style={{ background: '#d91c1c' }}
+                    >
+                        {isGenerating ? 'Sending...' : `Email Quotation directly to Client`}
                     </button>
                 </div>
             </main>
